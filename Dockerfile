@@ -1,12 +1,13 @@
 # Stage 1: Install dependencies
-FROM node:20-slim AS deps
+FROM node:22-slim AS deps
 WORKDIR /app
 
 COPY package.json package-lock.json* ./
+COPY vendor ./vendor
 RUN npm ci
 
 # Stage 2: Build Next.js app
-FROM node:20-slim AS builder
+FROM node:22-slim AS builder
 WORKDIR /app
 
 COPY --from=deps /app/node_modules ./node_modules
@@ -18,7 +19,7 @@ ENV NODE_ENV=production
 RUN npm run build
 
 # Stage 3: Production runner with Chromium
-FROM node:20-slim AS runner
+FROM node:22-slim AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production
@@ -39,6 +40,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 # Install Playwright and its Chromium browser
 COPY package.json package-lock.json* ./
+COPY vendor ./vendor
 RUN npm ci --omit=dev && \
     npx playwright install chromium && \
     npm cache clean --force

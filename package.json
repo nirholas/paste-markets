@@ -16,17 +16,18 @@
     "@neondatabase/serverless": "^1.0.2",
     "@solana/spl-token": "^0.4.14",
     "@solana/web3.js": "^1.98.4",
-    "@vercel/og": "^0.11.1",
+    "@vercel/og": "^1.0.3",
     "agent-twitter-client": "^0.0.18",
     "bs58": "^6.0.0",
     "globe.gl": "^2.45.1",
     "https-proxy-agent": "^8.0.0",
-    "next": "^15.5.14",
+    "next": "^15.5.29",
     "playwright": "^1.58.2",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
+    "rimraf": "file:vendor/rimraf-compat",
     "ws": "^8.19.0",
-    "xactions": "^3.0.44"
+    "xactions": "^5.0.0"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
@@ -41,5 +42,21 @@
     "tsx": "^4.19.2",
     "typescript": "^5.7.3",
     "vitest": "^4.1.0"
+  },
+  "overrides": {
+    "bigint-buffer": "npm:@trufflesuite/bigint-buffer@1.1.10",
+    "jayson": "^5.1.0",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.6",
+    "next": {
+      "postcss": "8.5.34"
+    },
+    "puppeteer-extra-plugin-user-data-dir": {
+      "rimraf": "$rimraf"
+    },
+    "fflate": "0.7.5"
+  },
+  "engines": {
+    "node": ">=22.19"
   }
 }
