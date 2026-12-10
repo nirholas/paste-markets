@@ -276,7 +276,7 @@ export async function GET(request: NextRequest) {
           }}
         >
           <div style={{ color: MUTED, fontSize: "12px" }}>
-            {recap.total_callers_active} active callers
+            {`${recap.total_callers_active} active callers`}
           </div>
           <div style={{ color: MUTED, fontSize: "12px" }}>
             paste.markets
