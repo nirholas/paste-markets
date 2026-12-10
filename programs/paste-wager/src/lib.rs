@@ -80,7 +80,7 @@ pub mod paste_wager {
         // Transfer USDC from wagerer to vault token account
         token::transfer(
             CpiContext::new(
-                ctx.accounts.token_program.to_account_info(),
+                ctx.accounts.token_program.key(),
                 Transfer {
                     from: ctx.accounts.wagerer_token_account.to_account_info(),
                     to: ctx.accounts.vault_token_account.to_account_info(),
@@ -182,7 +182,7 @@ pub mod paste_wager {
 
             token::transfer(
                 CpiContext::new_with_signer(
-                    ctx.accounts.token_program.to_account_info(),
+                    ctx.accounts.token_program.key(),
                     Transfer {
                         from: ctx.accounts.vault_token_account.to_account_info(),
                         to: ctx.accounts.wagerer_token_account.to_account_info(),
@@ -219,7 +219,7 @@ pub mod paste_wager {
 
         token::transfer(
             CpiContext::new_with_signer(
-                ctx.accounts.token_program.to_account_info(),
+                ctx.accounts.token_program.key(),
                 Transfer {
                     from: ctx.accounts.vault_token_account.to_account_info(),
                     to: ctx.accounts.caller_token_account.to_account_info(),
@@ -263,7 +263,7 @@ pub mod paste_wager {
 
             token::transfer(
                 CpiContext::new_with_signer(
-                    ctx.accounts.token_program.to_account_info(),
+                    ctx.accounts.token_program.key(),
                     Transfer {
                         from: ctx.accounts.vault_token_account.to_account_info(),
                         to: ctx.accounts.wagerer_token_account.to_account_info(),
